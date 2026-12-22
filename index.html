@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NekoStream | Tu mundo del anime</title>
+    <title>Integración de Sistemas y Arquitecturas | Vicente Castillo</title>
 
     <style>
         * {
@@ -14,242 +14,210 @@
         }
 
         body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #100e19;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Arial, sans-serif;
             color: white;
+            padding: 30px 5%;
+            background: linear-gradient(
+                120deg,
+                #667eea 0%,
+                #764ba2 50%,
+                #b05acb 100%
+            );
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 45px 4%;
+            border: 1px solid rgba(255,255,255,0.22);
+            border-radius: 28px;
+            background: rgba(255,255,255,0.10);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 15px 45px rgba(30,10,60,0.15);
         }
 
         /* ENCABEZADO */
+
         header {
-            background: #191625;
-            padding: 20px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #302944;
+            text-align: center;
+            padding-bottom: 30px;
+            border-bottom: 2px solid rgba(255,255,255,0.2);
+            margin-bottom: 40px;
         }
 
-        .logo {
-            font-size: 27px;
-            font-weight: bold;
-            color: #b47aff;
+        header h1 {
+            font-size: clamp(25px, 4vw, 42px);
+            font-weight: 750;
+            margin-bottom: 15px;
+            text-shadow: 0 3px 10px rgba(0,0,0,0.15);
         }
 
-        .logo span {
-            color: white;
-        }
-
-        nav {
-            display: flex;
-            gap: 25px;
-        }
-
-        nav a {
-            color: #ddd;
-            text-decoration: none;
-            font-size: 14px;
-            transition: 0.3s;
-        }
-
-        nav a:hover {
-            color: #b47aff;
-        }
-
-        /* PORTADA */
-        .hero {
-            min-height: 420px;
-            padding: 80px 8%;
-            display: flex;
-            align-items: center;
-            background:
-                linear-gradient(90deg, #100e19 15%, #100e19dd 55%, #100e1966),
-                linear-gradient(135deg, #46236c, #171126);
-        }
-
-        .hero-content {
-            max-width: 600px;
-        }
-
-        .hero h1 {
-            font-size: 48px;
-            margin-bottom: 20px;
-        }
-
-        .hero h1 span {
-            color: #bd86ff;
-        }
-
-        .hero p {
-            color: #d0cbd9;
-            line-height: 1.8;
-            margin-bottom: 25px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 13px 28px;
-            background: #963fff;
-            color: white;
-            text-decoration: none;
-            border-radius: 7px;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-
-        .btn:hover {
-            background: #b16aff;
-            transform: translateY(-3px);
-        }
-
-        /* CONTENIDO */
-        main {
-            padding: 45px 7%;
-        }
-
-        .section-title {
-            font-size: 25px;
-            margin-bottom: 25px;
-            border-left: 4px solid #a75aff;
-            padding-left: 12px;
-        }
-
-        /* BUSCADOR */
-        .search {
-            margin-bottom: 35px;
-        }
-
-        .search input {
-            width: 100%;
-            padding: 15px;
-            background: #211d2e;
-            border: 1px solid #393047;
-            border-radius: 8px;
-            color: white;
-            font-size: 15px;
-            outline: none;
-        }
-
-        .search input:focus {
-            border-color: #a75aff;
+        header p {
+            font-size: 20px;
+            color: #eee5ff;
         }
 
         /* TARJETAS */
-        .anime-grid {
+
+        .info-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 22px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 38px;
         }
 
-        .anime-card {
-            background: #201c2b;
-            border-radius: 10px;
-            overflow: hidden;
-            transition: 0.3s;
-        }
-
-        .anime-card:hover {
-            transform: translateY(-7px);
-            box-shadow: 0 10px 25px #00000066;
-        }
-
-        .anime-cover {
-            height: 220px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 65px;
-        }
-
-        .cover1 { background: linear-gradient(135deg, #d94c72, #54204f); }
-        .cover2 { background: linear-gradient(135deg, #287cbd, #17244d); }
-        .cover3 { background: linear-gradient(135deg, #d18b31, #552b24); }
-        .cover4 { background: linear-gradient(135deg, #7046bd, #251b50); }
-        .cover5 { background: linear-gradient(135deg, #2e9b84, #123b46); }
-
-        .anime-info {
-            padding: 15px;
-        }
-
-        .anime-info h3 {
-            font-size: 16px;
-            margin-bottom: 8px;
-        }
-
-        .anime-info p {
-            color: #aaa;
-            font-size: 13px;
-        }
-
-        .tag {
-            display: inline-block;
-            margin-top: 12px;
-            padding: 5px 9px;
-            background: #39264f;
-            color: #c89bff;
-            border-radius: 5px;
-            font-size: 11px;
-        }
-
-        /* CATEGORÍAS */
-        .categories {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 20px;
-        }
-
-        .category {
-            padding: 10px 20px;
-            background: #211d2e;
-            border: 1px solid #393047;
+        .card {
+            background: rgba(255,255,255,0.13);
+            border: 1px solid rgba(255,255,255,0.18);
             border-radius: 20px;
-            color: #ddd;
-            font-size: 13px;
+            padding: 28px;
+            min-height: 180px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s, background 0.3s;
         }
 
-        /* PIE DE PÁGINA */
-        footer {
-            margin-top: 50px;
-            padding: 35px 7%;
-            background: #191625;
-            border-top: 1px solid #302944;
-            text-align: center;
+        .card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.20);
         }
 
-        footer h2 {
-            color: #b47aff;
+        .card .icon {
+            font-size: 35px;
+            margin-bottom: 18px;
+        }
+
+        .card .label {
+            font-size: 15px;
+            font-weight: 750;
+            letter-spacing: 1.2px;
+            color: #eee5ff;
             margin-bottom: 12px;
         }
 
-        footer p {
-            color: #aaa;
+        .card .value {
+            font-size: 23px;
+            font-weight: 600;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        /* SECCIÓN AWS */
+
+        .aws-section {
+            padding: 30px;
+            border-radius: 22px;
+            background: rgba(47,27,85,0.35);
+            margin-bottom: 30px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        .section-header h2 {
+            font-size: 27px;
+        }
+
+        .status {
+            background: #16a66a;
+            padding: 9px 18px;
+            border-radius: 25px;
             font-size: 13px;
+            font-weight: bold;
+        }
+
+        .aws-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .aws-grid .card {
+            min-height: 175px;
+        }
+
+        .aws-grid .value {
+            font-size: 22px;
+        }
+
+        /* INFORMACIÓN ADICIONAL */
+
+        .description {
+            padding: 28px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 20px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .description h2 {
+            margin-bottom: 15px;
+            font-size: 25px;
+        }
+
+        .description p {
+            color: #eee5ff;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* PIE DE PÁGINA */
+
+        footer {
+            text-align: center;
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            color: #eee5ff;
             line-height: 1.8;
         }
 
-        footer .author {
-            color: #d0a7ff;
-            margin-top: 15px;
+        footer strong {
+            color: white;
         }
 
-        @media (max-width: 650px) {
-            header {
-                flex-direction: column;
-                gap: 18px;
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .info-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
             }
 
-            nav {
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 15px;
+            .container {
+                padding: 25px 18px;
             }
 
-            .hero {
-                padding: 65px 7%;
+            .info-grid,
+            .aws-grid {
+                grid-template-columns: 1fr;
             }
 
-            .hero h1 {
-                font-size: 35px;
+            header h1 {
+                font-size: 27px;
+            }
+
+            .card {
+                padding: 23px;
+            }
+
+            .aws-section {
+                padding: 20px;
+            }
+
+            .section-header h2 {
+                font-size: 21px;
             }
         }
     </style>
@@ -257,150 +225,135 @@
 
 <body>
 
+<div class="container">
+
     <!-- ENCABEZADO -->
     <header>
-        <div class="logo">Neko<span>Stream</span> ✦</div>
-
-        <nav>
-            <a href="#inicio">Inicio</a>
-            <a href="#anime">Explorar anime</a>
-            <a href="#categorias">Categorías</a>
-            <a href="#contacto">Contacto</a>
-        </nav>
+        <h1>🎓 Integración de Sistemas y Arquitecturas</h1>
+        <p>Estudiante: <strong>Vicente Castillo</strong></p>
     </header>
 
-    <!-- PORTADA -->
-    <section class="hero" id="inicio">
-        <div class="hero-content">
-            <h1>Tu próximo mundo está en <span>NekoStream</span></h1>
+    <!-- INFORMACIÓN ACADÉMICA -->
+    <section class="info-grid">
 
-            <p>
-                Descubre nuevas historias, personajes inolvidables
-                y aventuras increíbles. Explora un universo lleno
-                de anime y encuentra tu próxima serie favorita.
-            </p>
+        <div class="card">
+            <div class="icon">👨‍🏫</div>
+            <div class="label">DOCENTE</div>
+            <div class="value">Pablo Landeta López</div>
+        </div>
 
-            <a href="#anime" class="btn">Explorar animes →</a>
+        <div class="card">
+            <div class="icon">📚</div>
+            <div class="label">ASIGNATURA</div>
+            <div class="value">
+                Integración de Sistemas y Arquitecturas
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="icon">📅</div>
+            <div class="label">FECHA</div>
+            <div class="value" id="fecha">
+                22 de diciembre de 2026
+            </div>
+        </div>
+
+    </section>
+
+    <!-- INFORMACIÓN DE AWS -->
+    <section class="aws-section">
+
+        <div class="section-header">
+            <h2>☁️ Información de la Instancia AWS</h2>
+            <span class="status">● SERVIDOR EC2</span>
+        </div>
+
+        <div class="aws-grid">
+
+            <div class="card">
+                <div class="icon">🖥️</div>
+                <div class="label">HOSTNAME</div>
+                <div class="value" id="hostname">
+                    No disponible
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">🆔</div>
+                <div class="label">INSTANCE ID</div>
+                <div class="value">
+                    No disponible
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">🌐</div>
+                <div class="label">IP PÚBLICA</div>
+                <div class="value">
+                    No disponible
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">🔒</div>
+                <div class="label">IP PRIVADA</div>
+                <div class="value">
+                    No disponible
+                </div>
+            </div>
+
         </div>
     </section>
 
-    <!-- CONTENIDO PRINCIPAL -->
-    <main>
-
-        <!-- BUSCADOR -->
-        <div class="search">
-            <input
-                type="text"
-                id="buscador"
-                placeholder="🔍 Buscar tu anime favorito..."
-            >
-        </div>
-
-        <!-- ANIMES -->
-        <section id="anime">
-            <h2 class="section-title">Animes destacados</h2>
-
-            <div class="anime-grid" id="animeGrid">
-
-                <article class="anime-card">
-                    <div class="anime-cover cover1">⚔️</div>
-                    <div class="anime-info">
-                        <h3>Attack on Titan</h3>
-                        <p>Acción · Drama · Fantasía</p>
-                        <span class="tag">Destacado</span>
-                    </div>
-                </article>
-
-                <article class="anime-card">
-                    <div class="anime-cover cover2">🌊</div>
-                    <div class="anime-info">
-                        <h3>One Piece</h3>
-                        <p>Aventura · Acción</p>
-                        <span class="tag">Aventura</span>
-                    </div>
-                </article>
-
-                <article class="anime-card">
-                    <div class="anime-cover cover3">🔥</div>
-                    <div class="anime-info">
-                        <h3>Dragon Ball</h3>
-                        <p>Acción · Artes marciales</p>
-                        <span class="tag">Clásico</span>
-                    </div>
-                </article>
-
-                <article class="anime-card">
-                    <div class="anime-cover cover4">🌙</div>
-                    <div class="anime-info">
-                        <h3>Demon Slayer</h3>
-                        <p>Fantasía · Acción</p>
-                        <span class="tag">Popular</span>
-                    </div>
-                </article>
-
-                <article class="anime-card">
-                    <div class="anime-cover cover5">🍃</div>
-                    <div class="anime-info">
-                        <h3>Naruto</h3>
-                        <p>Aventura · Ninja</p>
-                        <span class="tag">Favorito</span>
-                    </div>
-                </article>
-
-            </div>
-        </section>
-
-        <!-- CATEGORÍAS -->
-        <section id="categorias" style="margin-top: 55px;">
-            <h2 class="section-title">Explora por categorías</h2>
-
-            <div class="categories">
-                <span class="category">⚔️ Acción</span>
-                <span class="category">❤️ Romance</span>
-                <span class="category">😂 Comedia</span>
-                <span class="category">🐉 Fantasía</span>
-                <span class="category">👻 Terror</span>
-                <span class="category">🚀 Ciencia ficción</span>
-                <span class="category">🏫 Escolar</span>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- PIE DE PÁGINA -->
-    <footer id="contacto">
-        <h2>✦ NekoStream</h2>
+    <!-- INFORMACIÓN DEL PROYECTO -->
+    <section class="description">
+        <h2>🚀 Despliegue de Aplicaciones en AWS</h2>
 
         <p>
-            Tu espacio favorito para descubrir el maravilloso
-            universo del anime.
+            Esta página web forma parte de una práctica académica
+            de Integración de Sistemas y Arquitecturas, utilizando
+            GitHub Actions para automatizar el despliegue de
+            aplicaciones web en una instancia de Amazon EC2.
         </p>
+    </section>
 
-        <p class="author">
-            Desarrollado por Vicente Castillo © 2026
-        </p>
-
-        <p>Todos los derechos reservados.</p>
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>Desarrollado por <strong>Vicente Castillo</strong></p>
+        <p>Integración de Sistemas y Arquitecturas</p>
+        <p>Universidad Técnica del Norte © <span id="anio">2026</span></p>
     </footer>
 
-    <!-- BUSCADOR FUNCIONAL -->
-    <script>
-        const buscador = document.getElementById("buscador");
-        const tarjetas = document.querySelectorAll(".anime-card");
+</div>
 
-        buscador.addEventListener("input", function () {
-            const texto = buscador.value.toLowerCase();
+<script>
+    // Fecha actual de Ecuador
+    const ahora = new Date();
 
-            tarjetas.forEach(function (tarjeta) {
-                const nombre = tarjeta.querySelector("h3")
-                    .textContent.toLowerCase();
+    const opciones = {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'America/Guayaquil'
+    };
 
-                tarjeta.style.display = nombre.includes(texto)
-                    ? "block"
-                    : "none";
-            });
-        });
-    </script>
+    const fecha = new Intl.DateTimeFormat('es-EC', opciones)
+        .format(ahora);
+
+    document.getElementById('fecha').textContent =
+        fecha.charAt(0).toUpperCase() + fecha.slice(1);
+
+    document.getElementById('anio').textContent =
+        new Intl.DateTimeFormat('es-EC', {
+            year: 'numeric',
+            timeZone: 'America/Guayaquil'
+        }).format(ahora);
+
+    // Nombre del dominio desde el que se accede
+    document.getElementById('hostname').textContent =
+        window.location.hostname || 'No disponible';
+</script>
 
 </body>
 </html>
